@@ -1,0 +1,29 @@
+{
+  "thresholds": {
+    "isolation_forest": 0.0,
+    "kmeans": 0.49874425044952614,
+    "autoencoder": 0.0006466215186707094
+  },
+  "norm_thresholds": {
+    "isolation_forest": 0.8402429710708892,
+    "kmeans": 0.43754047544185715,
+    "autoencoder": 0.3007829092187213
+  },
+  "stats": {
+    "isolation_forest": {
+      "min": -0.09212727011816352,
+      "max": 0.017516326897968226
+    },
+    "kmeans": {
+      "min": 0.0,
+      "max": 1.139881391705434
+    },
+    "autoencoder": {
+      "min": 1.5941203221170915e-10,
+      "max": 0.002149784377900927
+    }
+  },
+  "contamination": 0.05,
+  "n_clusters": 10,
+  "ae_latent_dim": 32
+}

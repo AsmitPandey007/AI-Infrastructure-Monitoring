@@ -1,0 +1,16 @@
+2026-11-17 12:00:00 [INFO] [system-init]: Infrastructure log monitor initialized.
+2026-12-02T12:38:49.733708+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-02T12:38:50.088971+00:00 [INFO] [auth-service]: Token validated successfully for user_id=140
+2026-12-02T12:38:50.440166+00:00 [INFO] [datanode-3]: Received block blk_657084523 of size 67108864 successfully
+2026-12-02T12:38:50.778625+00:00 [INFO] [datanode-3]: Receiving block blk_199144178 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-02T12:38:51.113136+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-02T12:38:51.466424+00:00 [WARN] [auth-service]: Rate limiter storage Redis connection dropped, falling back to local memory
+2026-12-02T12:38:51.815877+00:00 [ERROR] [auth-service]: NullPointerException in TokenSignatureVerifier.verifyKey()
+2026-12-02T12:38:52.169125+00:00 [ERROR] [web-gateway]: HTTP 500 Internal Server Error returned for GET /api/v1/auth/verify
+2026-12-02T12:38:52.515569+00:00 [ERROR] [web-gateway]: Cascading failure: CircuitBreaker 'auth-service' opened (error rate 78.4%)
+2026-12-02T12:38:52.866077+00:00 [CRITICAL] [web-gateway]: Drop rate 92% of incoming requests; client retry storms detected
+2026-12-02T12:38:53.213377+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_3431
+2026-12-02T12:38:53.560332+00:00 [INFO] [datanode-3]: Received block blk_699438222 of size 67108864 successfully
+2026-12-02T12:38:53.908924+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-02T12:38:54.258219+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-02T12:38:54.596180+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
