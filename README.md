@@ -1,8 +1,8 @@
 # AI-Driven Infrastructure Monitoring and Intelligent Incident Recommendation System
 
-> **Course**: BAI506 Mini Project — Academic Year 2026–27  
-> **Department**: Artificial Intelligence and Machine Learning, BMSIT&M  
-> **Batch**: C3 | **Guide**: Dr. Archana Bhat  
+> **Course**: BCS506 Mini Project — Academic Year 2026–27  
+> **Department**: Computer Science and Engineering, BMSIT&M  
+> **Batch**: B4 | **Guide**: Dr. Arun Kumar
 
 ---
 
