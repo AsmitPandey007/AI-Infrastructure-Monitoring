@@ -10,10 +10,10 @@
 
 | Role | Team Member | USN | Core Responsibilities |
 |---|---|---|---|
-| **Member 1 — Data & Preprocessing Lead** | Abhilash Hiremath | `1BY24AI002` | Dataset acquisition (HDFS/BGL), Docker fault-injection app, Drain3 parsing, sentence-transformers embeddings (`src/ingestion`, `src/preprocessing`, `data/`) |
-| **Member 2 — ML Detection Lead** | Shrikrishna R Prabhu | `1BY24AI157` | Unsupervised baseline (Isolation Forest / K-Means), Autoencoder (PyTorch), threshold tuning & evaluation (`src/detection`) |
-| **Member 3 — LLM / RAG Lead** | Deepak Suresh Naik | `1BY24AI037` | Context aggregation window, structured prompt design, LLM integration (Ollama / API), optional RAG store (`src/llm`) |
-| **Member 4 — Integration & Dashboard Lead** | Vishnu Karanth A | `1BY24AI191` | Streamlit incident dashboard, administrator feedback loop, end-to-end pipeline wiring, integration tests (`src/dashboard`, `tests/`) |
+| **Member 1 — Data & Preprocessing Lead** | Asmit Pandey | `1TE24CS075` | Dataset acquisition (HDFS/BGL), Docker fault-injection app, Drain3 parsing, sentence-transformers embeddings (`src/ingestion`, `src/preprocessing`, `data/`) |
+| **Member 2 — ML Detection Lead** | Sumit Singh | `1TE24CS286` | Unsupervised baseline (Isolation Forest / K-Means), Autoencoder (PyTorch), threshold tuning & evaluation (`src/detection`) |
+| **Member 3 — LLM / RAG Lead** | Dhanush M | `1TD24CS075` | Context aggregation window, structured prompt design, LLM integration (Ollama / API), optional RAG store (`src/llm`) |
+| **Member 4 — Integration & Dashboard Lead** | Nikhith BS | `1TD24CS183` | Streamlit incident dashboard, administrator feedback loop, end-to-end pipeline wiring, integration tests (`src/dashboard`, `tests/`) |
 
 ---
 
