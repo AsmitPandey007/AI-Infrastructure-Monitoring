@@ -2,7 +2,7 @@
 
 > **Course**: BCS506 Mini Project — Academic Year 2026–27  
 > **Department**: Computer Science and Engineering, BMSIT&M  
-> **Batch**: B4 | **Guide**: Dr. Arun Kumar
+> **Batch**: B4 | **Guide**: Dr. Arun Kumar B R
 
 ---
 
