@@ -36,15 +36,17 @@ class LogVectorizer:
             try:
                 from sentence_transformers import SentenceTransformer
                 print(f"[Vectorizer] Loading SentenceTransformer model '{model_name}'...")
+                self.model = SentenceTransformer(model_name, device=device)
                 if hasattr(self.model, "get_embedding_dimension"):
                     self.vector_dim = self.model.get_embedding_dimension()
-                else:
+                elif hasattr(self.model, "get_sentence_embedding_dimension"):
                     self.vector_dim = self.model.get_sentence_embedding_dimension()
                 print(f"[Vectorizer] Model loaded successfully. Dimension: {self.vector_dim}")
             except Exception as e:
-                print(f"[Vectorizer] Warning: Failed to load sentence-transformers ({e}).")
-                print("[Vectorizer] Falling back to fast deterministic TF-IDF / hash vectorizer.")
-                self.use_sentence_transformers = False
+                raise RuntimeError(
+                    f"Failed to initialize SentenceTransformer model '{model_name}' "
+                    f"(device={device!r}): {e}"
+                ) from e
 
     def _fallback_embed(self, text: str) -> List[float]:
         """Deterministic fast feature hashing for offline testing without neural network."""
@@ -68,7 +70,9 @@ class LogVectorizer:
         if text in self.embedding_cache:
             return self.embedding_cache[text]
 
-        if self.use_sentence_transformers and self.model is not None:
+        if self.use_sentence_transformers:
+            if self.model is None:
+                raise RuntimeError("SentenceTransformer model is not initialized.")
             embedding = self.model.encode(text, convert_to_numpy=True, show_progress_bar=False)
             vector = [float(x) for x in embedding]
         else:
@@ -91,7 +95,9 @@ class LogVectorizer:
                 uncached_texts.append(t)
 
         if uncached_texts:
-            if self.use_sentence_transformers and self.model is not None:
+            if self.use_sentence_transformers:
+                if self.model is None:
+                    raise RuntimeError("SentenceTransformer model is not initialized.")
                 encoded = self.model.encode(
                     uncached_texts,
                     batch_size=batch_size,

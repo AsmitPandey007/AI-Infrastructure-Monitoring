@@ -1,16 +1,176 @@
 2026-11-17 12:00:00 [INFO] [system-init]: Infrastructure log monitor initialized.
-2026-12-02T12:38:49.733708+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
-2026-12-02T12:38:50.088971+00:00 [INFO] [auth-service]: Token validated successfully for user_id=140
-2026-12-02T12:38:50.440166+00:00 [INFO] [datanode-3]: Received block blk_657084523 of size 67108864 successfully
-2026-12-02T12:38:50.778625+00:00 [INFO] [datanode-3]: Receiving block blk_199144178 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
-2026-12-02T12:38:51.113136+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
-2026-12-02T12:38:51.466424+00:00 [WARN] [auth-service]: Rate limiter storage Redis connection dropped, falling back to local memory
-2026-12-02T12:38:51.815877+00:00 [ERROR] [auth-service]: NullPointerException in TokenSignatureVerifier.verifyKey()
-2026-12-02T12:38:52.169125+00:00 [ERROR] [web-gateway]: HTTP 500 Internal Server Error returned for GET /api/v1/auth/verify
-2026-12-02T12:38:52.515569+00:00 [ERROR] [web-gateway]: Cascading failure: CircuitBreaker 'auth-service' opened (error rate 78.4%)
-2026-12-02T12:38:52.866077+00:00 [CRITICAL] [web-gateway]: Drop rate 92% of incoming requests; client retry storms detected
-2026-12-02T12:38:53.213377+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_3431
-2026-12-02T12:38:53.560332+00:00 [INFO] [datanode-3]: Received block blk_699438222 of size 67108864 successfully
-2026-12-02T12:38:53.908924+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
-2026-12-02T12:38:54.258219+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
-2026-12-02T12:38:54.596180+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-04T08:37:11.401040+00:00 [INFO] [auth-service]: Token validated successfully for user_id=538
+2026-12-04T08:37:11.901083+00:00 [INFO] [datanode-3]: Received block blk_148059452 of size 67108864 successfully
+2026-12-04T08:37:12.250937+00:00 [INFO] [auth-service]: Token validated successfully for user_id=517
+2026-12-04T08:37:12.595165+00:00 [INFO] [datanode-3]: Receiving block blk_667113233 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-04T08:37:12.943024+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-04T08:37:13.295391+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-04T08:37:13.639490+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-04T08:37:13.981210+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_2501
+2026-12-04T08:37:14.328312+00:00 [INFO] [order-service]: Order order_98811 created, dispatching payment event
+2026-12-04T08:37:14.672536+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_9151
+2026-12-04T08:37:15.015639+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_5345
+2026-12-04T08:37:15.357675+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-04T08:37:15.697791+00:00 [INFO] [datanode-3]: Receiving block blk_478031908 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-04T08:37:16.041219+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-04T08:37:16.383407+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-04T08:37:28.373998+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_7010
+2026-12-04T08:37:28.717201+00:00 [INFO] [order-service]: Order order_59604 created, dispatching payment event
+2026-12-04T08:37:29.141258+00:00 [INFO] [order-service]: Order order_61843 created, dispatching payment event
+2026-12-04T08:37:29.482267+00:00 [INFO] [auth-service]: Token validated successfully for user_id=723
+2026-12-04T08:37:29.827310+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-04T08:37:30.169338+00:00 [WARN] [order-service]: JVM Old Gen memory usage crossed 88% threshold (Heap: 3.8GB / 4.0GB)
+2026-12-04T08:37:30.518289+00:00 [WARN] [order-service]: Full GC invocation took 3120ms; reclaimed only 12MB
+2026-12-04T08:37:30.862131+00:00 [ERROR] [order-service]: java.lang.OutOfMemoryError: Java heap space at com.app.order.OrderBuffer.allocate(OrderBuffer.java:184)
+2026-12-04T08:37:31.198715+00:00 [CRITICAL] [order-service]: Worker thread thread-pool-exec-4 died abruptly due to unhandled OutOfMemoryError
+2026-12-04T08:37:31.542330+00:00 [ERROR] [web-gateway]: Upstream server order-service:8080 unreachable (Connection reset by peer)
+2026-12-04T08:37:31.891493+00:00 [INFO] [auth-service]: Token validated successfully for user_id=143
+2026-12-04T08:37:32.240010+00:00 [INFO] [datanode-3]: Received block blk_317027570 of size 67108864 successfully
+2026-12-04T08:37:32.584445+00:00 [INFO] [datanode-3]: Receiving block blk_623406125 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-04T08:37:32.933081+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-04T08:37:33.278195+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-04T08:38:56.745304+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-04T08:38:57.087408+00:00 [INFO] [datanode-3]: Received block blk_461426397 of size 67108864 successfully
+2026-12-04T08:38:57.692866+00:00 [INFO] [datanode-3]: Receiving block blk_462786977 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-04T08:38:58.039939+00:00 [INFO] [datanode-3]: Receiving block blk_733377063 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-04T08:38:58.386226+00:00 [INFO] [order-service]: Order order_68080 created, dispatching payment event
+2026-12-04T08:38:59.231049+00:00 [INFO] [datanode-3]: Received block blk_701809358 of size 67108864 successfully
+2026-12-04T08:38:59.579943+00:00 [INFO] [datanode-3]: Receiving block blk_707654192 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-04T08:38:59.925311+00:00 [INFO] [auth-service]: Token validated successfully for user_id=449
+2026-12-04T08:39:00.268341+00:00 [INFO] [datanode-3]: Receiving block blk_979484537 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-04T08:39:00.614588+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-04T08:39:00.966756+00:00 [INFO] [auth-service]: Token validated successfully for user_id=651
+2026-12-04T08:39:01.308890+00:00 [INFO] [datanode-3]: Received block blk_658006125 of size 67108864 successfully
+2026-12-04T08:39:01.650392+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-04T08:39:01.991761+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-04T08:39:02.334685+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_2664
+2026-12-04T08:53:37.346081+00:00 [INFO] [datanode-3]: Receiving block blk_748758526 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-04T08:53:37.697482+00:00 [INFO] [auth-service]: Token validated successfully for user_id=173
+2026-12-04T08:53:38.051267+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-04T08:53:38.399630+00:00 [INFO] [datanode-3]: Received block blk_604610094 of size 67108864 successfully
+2026-12-04T08:53:38.740095+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-04T08:53:39.089851+00:00 [WARN] [order-service]: JVM Old Gen memory usage crossed 88% threshold (Heap: 3.8GB / 4.0GB)
+2026-12-04T08:53:39.435273+00:00 [WARN] [order-service]: Full GC invocation took 3120ms; reclaimed only 12MB
+2026-12-04T08:53:39.785636+00:00 [ERROR] [order-service]: java.lang.OutOfMemoryError: Java heap space at com.app.order.OrderBuffer.allocate(OrderBuffer.java:184)
+2026-12-04T08:53:40.135787+00:00 [CRITICAL] [order-service]: Worker thread thread-pool-exec-4 died abruptly due to unhandled OutOfMemoryError
+2026-12-04T08:53:40.491238+00:00 [ERROR] [web-gateway]: Upstream server order-service:8080 unreachable (Connection reset by peer)
+2026-12-04T08:53:40.879700+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_2435
+2026-12-04T08:53:41.229203+00:00 [INFO] [auth-service]: Token validated successfully for user_id=484
+2026-12-04T08:53:41.577911+00:00 [INFO] [auth-service]: Token validated successfully for user_id=729
+2026-12-04T08:53:41.930435+00:00 [INFO] [order-service]: Order order_78484 created, dispatching payment event
+2026-12-04T08:53:42.280553+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_1030
+2026-12-06T12:08:37.115870+00:00 [INFO] [order-service]: Order order_77070 created, dispatching payment event
+2026-12-06T12:08:37.650723+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-06T12:08:38.151900+00:00 [INFO] [auth-service]: Token validated successfully for user_id=633
+2026-12-06T12:08:38.653017+00:00 [INFO] [datanode-3]: Received block blk_537309327 of size 67108864 successfully
+2026-12-06T12:08:39.154108+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:08:39.656238+00:00 [INFO] [datanode-3]: Received block blk_259583988 of size 67108864 successfully
+2026-12-06T12:08:40.185665+00:00 [INFO] [datanode-3]: Receiving block blk_863787571 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:08:40.687261+00:00 [INFO] [auth-service]: Token validated successfully for user_id=670
+2026-12-06T12:08:41.188622+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-06T12:08:41.690828+00:00 [WARN] [order-service]: JVM Old Gen memory usage crossed 88% threshold (Heap: 3.8GB / 4.0GB)
+2026-12-06T12:08:42.192618+00:00 [WARN] [order-service]: Full GC invocation took 3120ms; reclaimed only 12MB
+2026-12-06T12:08:42.695292+00:00 [ERROR] [order-service]: java.lang.OutOfMemoryError: Java heap space at com.app.order.OrderBuffer.allocate(OrderBuffer.java:184)
+2026-12-06T12:08:43.197340+00:00 [CRITICAL] [order-service]: Worker thread thread-pool-exec-4 died abruptly due to unhandled OutOfMemoryError
+2026-12-06T12:08:43.698851+00:00 [ERROR] [web-gateway]: Upstream server order-service:8080 unreachable (Connection reset by peer)
+2026-12-06T12:08:44.200382+00:00 [INFO] [order-service]: Order order_97317 created, dispatching payment event
+2026-12-06T12:08:44.702518+00:00 [INFO] [datanode-3]: Received block blk_429806809 of size 67108864 successfully
+2026-12-06T12:08:45.204990+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-06T12:08:45.706885+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-06T12:08:46.208955+00:00 [INFO] [datanode-3]: Receiving block blk_557858487 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:08:46.711119+00:00 [INFO] [datanode-3]: Received block blk_212762773 of size 67108864 successfully
+2026-12-06T12:08:47.213512+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_4383
+2026-12-06T12:08:47.715295+00:00 [INFO] [datanode-3]: Received block blk_267525753 of size 67108864 successfully
+2026-12-06T12:08:48.217220+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-06T12:08:48.719578+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_2445
+2026-12-06T12:08:49.221949+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:10:48.417760+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:10:48.785568+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-06T12:10:49.102664+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:10:49.430087+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:10:49.756774+00:00 [INFO] [datanode-3]: Receiving block blk_363984085 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:10:50.078728+00:00 [WARN] [order-service]: JVM Old Gen memory usage crossed 88% threshold (Heap: 3.8GB / 4.0GB)
+2026-12-06T12:10:51.375532+00:00 [WARN] [order-service]: Full GC invocation took 3120ms; reclaimed only 12MB
+2026-12-06T12:10:51.742855+00:00 [ERROR] [order-service]: java.lang.OutOfMemoryError: Java heap space at com.app.order.OrderBuffer.allocate(OrderBuffer.java:184)
+2026-12-06T12:10:52.082754+00:00 [CRITICAL] [order-service]: Worker thread thread-pool-exec-4 died abruptly due to unhandled OutOfMemoryError
+2026-12-06T12:10:52.672194+00:00 [ERROR] [web-gateway]: Upstream server order-service:8080 unreachable (Connection reset by peer)
+2026-12-06T12:10:53.020392+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:10:53.350597+00:00 [INFO] [datanode-3]: Received block blk_203620342 of size 67108864 successfully
+2026-12-06T12:10:53.682199+00:00 [INFO] [order-service]: Order order_85484 created, dispatching payment event
+2026-12-06T12:10:54.021243+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-06T12:10:54.390442+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:16:03.831344+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-06T12:16:04.192013+00:00 [INFO] [datanode-3]: Receiving block blk_370258691 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:16:04.518907+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_9482
+2026-12-06T12:16:05.026714+00:00 [INFO] [auth-service]: Token validated successfully for user_id=265
+2026-12-06T12:16:05.347217+00:00 [INFO] [order-service]: Order order_74323 created, dispatching payment event
+2026-12-06T12:16:05.698754+00:00 [WARN] [inventory-service]: HikariPool-1 - Connection acquisition time exceeded 5000ms threshold
+2026-12-06T12:16:06.058092+00:00 [WARN] [inventory-service]: HikariPool-1 - Active connections: 50/50, Pending requests: 142
+2026-12-06T12:16:07.315424+00:00 [ERROR] [inventory-service]: org.postgresql.util.PSQLException: Connection checkout timed out after 30000ms
+2026-12-06T12:16:07.663139+00:00 [ERROR] [inventory-service]: Failed to acquire database lock for inventory stock check item_3102
+2026-12-06T12:16:08.010170+00:00 [ERROR] [web-gateway]: HTTP 504 Gateway Timeout on POST /api/v1/cart/checkout from inventory-service
+2026-12-06T12:16:09.027499+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-06T12:16:09.349947+00:00 [INFO] [datanode-3]: Receiving block blk_196087419 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:16:09.670699+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:16:09.987647+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:16:10.306521+00:00 [INFO] [auth-service]: Token validated successfully for user_id=324
+2026-12-06T12:21:56.323211+00:00 [INFO] [order-service]: Order order_91818 created, dispatching payment event
+2026-12-06T12:21:56.673892+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_8537
+2026-12-06T12:21:57.025293+00:00 [INFO] [datanode-3]: Receiving block blk_204071712 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:21:57.386838+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-06T12:21:57.704788+00:00 [INFO] [datanode-3]: Receiving block blk_403584974 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:21:58.025139+00:00 [WARN] [inventory-service]: HikariPool-1 - Connection acquisition time exceeded 5000ms threshold
+2026-12-06T12:21:58.366948+00:00 [WARN] [inventory-service]: HikariPool-1 - Active connections: 50/50, Pending requests: 142
+2026-12-06T12:21:58.721312+00:00 [ERROR] [inventory-service]: org.postgresql.util.PSQLException: Connection checkout timed out after 30000ms
+2026-12-06T12:21:59.089204+00:00 [ERROR] [inventory-service]: Failed to acquire database lock for inventory stock check item_6337
+2026-12-06T12:21:59.431233+00:00 [ERROR] [web-gateway]: HTTP 504 Gateway Timeout on POST /api/v1/cart/checkout from inventory-service
+2026-12-06T12:21:59.766693+00:00 [INFO] [order-service]: Order order_66244 created, dispatching payment event
+2026-12-06T12:22:00.789483+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-06T12:22:01.113701+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-06T12:22:01.450872+00:00 [INFO] [auth-service]: Token validated successfully for user_id=542
+2026-12-06T12:22:01.770819+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-06T12:22:40.232463+00:00 [INFO] [datanode-3]: Received block blk_756356270 of size 67108864 successfully
+2026-12-06T12:22:40.631022+00:00 [INFO] [datanode-3]: Received block blk_914286030 of size 67108864 successfully
+2026-12-06T12:22:40.949484+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_4847
+2026-12-06T12:22:41.679200+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-06T12:22:41.997683+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_8481
+2026-12-06T12:22:42.679657+00:00 [WARN] [order-service]: JVM Old Gen memory usage crossed 88% threshold (Heap: 3.8GB / 4.0GB)
+2026-12-06T12:22:43.297188+00:00 [WARN] [order-service]: Full GC invocation took 3120ms; reclaimed only 12MB
+2026-12-06T12:22:43.818351+00:00 [ERROR] [order-service]: java.lang.OutOfMemoryError: Java heap space at com.app.order.OrderBuffer.allocate(OrderBuffer.java:184)
+2026-12-06T12:22:44.155133+00:00 [CRITICAL] [order-service]: Worker thread thread-pool-exec-4 died abruptly due to unhandled OutOfMemoryError
+2026-12-06T12:22:44.797149+00:00 [ERROR] [web-gateway]: Upstream server order-service:8080 unreachable (Connection reset by peer)
+2026-12-06T12:22:45.140441+00:00 [INFO] [datanode-3]: Receiving block blk_611186570 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:22:46.102161+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-06T12:22:46.427240+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_5257
+2026-12-06T12:22:46.760806+00:00 [INFO] [auth-service]: Token validated successfully for user_id=898
+2026-12-06T12:22:47.100789+00:00 [INFO] [datanode-3]: Received block blk_979399125 of size 67108864 successfully
+2026-12-06T12:23:26.229003+00:00 [INFO] [datanode-3]: Receiving block blk_466265166 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:23:26.917165+00:00 [INFO] [payment-service]: Payment processed via gateway provider status=SUCCESS
+2026-12-06T12:23:27.236144+00:00 [INFO] [auth-service]: Token validated successfully for user_id=927
+2026-12-06T12:23:27.564035+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:23:27.887316+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:23:28.209810+00:00 [INFO] [order-service]: Order order_92278 created, dispatching payment event
+2026-12-06T12:23:28.556857+00:00 [INFO] [datanode-3]: Received block blk_997178776 of size 67108864 successfully
+2026-12-06T12:23:28.886184+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:23:29.207275+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:23:29.522933+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_1366
+2026-12-06T12:23:29.865316+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_9440
+2026-12-06T12:23:30.207280+00:00 [INFO] [datanode-3]: Receiving block blk_350813493 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:23:30.536684+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:23:30.861768+00:00 [INFO] [datanode-3]: Receiving block blk_515280967 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:23:31.192624+00:00 [INFO] [auth-service]: Token validated successfully for user_id=917
+2026-12-06T12:23:44.692424+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-06T12:23:45.023125+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:23:45.346272+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:23:45.663474+00:00 [INFO] [auth-service]: Token validated successfully for user_id=626
+2026-12-06T12:23:45.982108+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-06T12:23:46.312642+00:00 [WARN] [auth-service]: Rate limiter storage Redis connection dropped, falling back to local memory
+2026-12-06T12:23:46.666619+00:00 [ERROR] [auth-service]: NullPointerException in TokenSignatureVerifier.verifyKey()
+2026-12-06T12:23:47.038872+00:00 [ERROR] [web-gateway]: HTTP 500 Internal Server Error returned for GET /api/v1/auth/verify
+2026-12-06T12:23:47.400653+00:00 [ERROR] [web-gateway]: Cascading failure: CircuitBreaker 'auth-service' opened (error rate 78.4%)
+2026-12-06T12:23:47.765686+00:00 [CRITICAL] [web-gateway]: Drop rate 92% of incoming requests; client retry storms detected
+2026-12-06T12:23:48.103722+00:00 [INFO] [web-gateway]: GET /api/v1/user/profile status=200 duration=18ms
+2026-12-06T12:23:48.433699+00:00 [INFO] [web-gateway]: GET /api/v1/products status=200 duration=24ms
+2026-12-06T12:23:48.762855+00:00 [INFO] [inventory-service]: Inventory reservation confirmed for item_3693
+2026-12-06T12:23:49.130351+00:00 [INFO] [datanode-3]: Receiving block blk_827083063 src: /10.0.1.12:4321 dest: /10.0.1.20:50010
+2026-12-06T12:23:49.451943+00:00 [INFO] [datanode-3]: Receiving block blk_702520313 src: /10.0.1.12:4321 dest: /10.0.1.20:50010

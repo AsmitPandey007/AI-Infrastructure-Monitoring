@@ -1,29 +1,76 @@
 {
+  "pipeline_mode": "block_level",
+  "feature_columns": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29"
+  ],
   "thresholds": {
-    "isolation_forest": 0.0,
-    "kmeans": 0.49874425044952614,
-    "autoencoder": 0.0006466215186707094
-  },
-  "norm_thresholds": {
-    "isolation_forest": 0.8402429710708892,
-    "kmeans": 0.43754047544185715,
-    "autoencoder": 0.3007829092187213
+    "isolation_forest": 0.16359490795625165,
+    "kmeans": 1.4078385829925537,
+    "pca_reconstruction": 7.888332998959302e-13
   },
   "stats": {
     "isolation_forest": {
-      "min": -0.09212727011816352,
-      "max": 0.017516326897968226
+      "min": -0.11994537411470746,
+      "max": 0.3549562763053642,
+      "mean": -0.07636457263093342
     },
     "kmeans": {
-      "min": 0.0,
-      "max": 1.139881391705434
+      "min": 0.0044249435886740685,
+      "max": 4038.919921875,
+      "mean": 12.094916343688965
     },
-    "autoencoder": {
-      "min": 1.5941203221170915e-10,
-      "max": 0.002149784377900927
+    "pca_reconstruction": {
+      "min": 2.052773505649072e-14,
+      "max": 4.448725700378418,
+      "mean": 0.0020652993116527796
     }
   },
-  "contamination": 0.05,
-  "n_clusters": 10,
-  "ae_latent_dim": 32
+  "consensus_cutoff": 0.46,
+  "split_info": {
+    "total_blocks": 575061,
+    "fit_normal_blocks": 357262,
+    "val_blocks": 92010,
+    "test_blocks": 115013,
+    "test_size": 0.2,
+    "val_size": 0.2,
+    "random_state": 42,
+    "test_split_path": "data/processed/hdfs_block_test.npz"
+  },
+  "hyperparameters": {
+    "n_clusters": 16,
+    "pca_n_components": 12,
+    "iso_estimators": 200,
+    "iso_max_samples": 10000,
+    "threshold_mode": "val_f1"
+  },
+  "consensus_cutoff_base": 0.5,
+  "feedback_processed_count": 2
 }

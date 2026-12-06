@@ -46,10 +46,22 @@ class IncidentReport(BaseModel):
     Contract A.3: Incident Report (Member 3 -> Member 4)
     Produced by the LLM reasoning & prompt engineering layer.
     """
-    log_id: str = Field(..., description="Log ID of the root anomalous event")
+    log_id: str = Field(..., description="Log or block ID of the root anomalous event")
     explanation: str = Field(..., description="Plain-language explanation of the likely cause")
     severity: Literal["low", "medium", "high", "critical"] = Field(..., description="Assessed incident severity")
     recommended_actions: List[str] = Field(..., description="Concrete, actionable remediation steps")
+    source: Literal["llm", "fallback"] = Field(
+        default="fallback",
+        description="Origin of the diagnosis: 'llm' for live Groq API output or 'fallback' for heuristic engine"
+    )
+    model_used: Optional[str] = Field(
+        default=None,
+        description="Model identifier used when source='llm', or heuristic rule name when source='fallback'"
+    )
+    error_detail: Optional[str] = Field(
+        default=None,
+        description="Explicit API error message if LLM invocation failed and fell back to heuristic reasoning"
+    )
     retrieved_context: Optional[List[str]] = Field(
         default=None,
         description="Optional similar historical incidents retrieved from RAG vector store"

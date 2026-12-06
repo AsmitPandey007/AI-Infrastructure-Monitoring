@@ -18,9 +18,11 @@ HDFS_REGEX = re.compile(
 )
 
 # Regex pattern for standard synthetic/server log format:
-# Example: "2026-10-06T08:50:00.123Z [ERROR] [order-service]: OutOfMemoryError..."
+# Examples:
+#   "2026-10-06T08:50:00.123Z [ERROR] [order-service]: OutOfMemoryError..."
+#   "2026-10-06T09:55:32.321491+00:00 [ERROR] [order-service]: OutOfMemoryError..."
 STANDARD_REGEX = re.compile(
-    r'^(?P<timestamp>\d{4}-\d{2}-\d{2}[T\s]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z)?)\s+\[(?P<level>[A-Z]+)\]\s+\[(?P<source>[\w\.\-]+)\]:\s+(?P<message>.*)$'
+    r'^(?P<timestamp>\d{4}-\d{2}-\d{2}[T\s]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)\s+\[(?P<level>[A-Z]+)\]\s+\[(?P<source>[\w\.\-]+)\]:\s+(?P<message>.*)$'
 )
 
 # Sanitization regular expressions

@@ -37,7 +37,7 @@ def diagnose_anomaly(
     api_key : str, optional
         Groq API key (if None, reads from GROQ_API_KEY environment variable).
     model : str, optional
-        Groq model name (defaults to 'llama-3.3-70b-versatile').
+        Groq model name (defaults to GroqIncidentReasoner.DEFAULT_MODEL, 'llama-3.3-70b-versatile').
     metrics : dict, optional
         Hardware metrics at incident time.
         

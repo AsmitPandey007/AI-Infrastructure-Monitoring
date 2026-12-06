@@ -1,7 +1,7 @@
 """
 Prompt Engineering & Templates for Member 3 (LLM Reasoning Lead).
 
-Translates Schema Contract A.2 (DetectionResult with 5-log context window)
+Translates Schema Contract A.2 (DetectionResult with log or block context window)
 into a structured prompt for Groq LLM and enforces JSON output matching
 Schema Contract A.3 (IncidentReport).
 """
@@ -10,16 +10,16 @@ from typing import List, Optional
 
 
 SYSTEM_PROMPT = """You are an expert Principal Site Reliability Engineer (SRE) and Cloud Infrastructure Architect.
-Your task is to analyze server logs flagged by an automated machine learning anomaly detector and produce an actionable Incident Report.
+Your task is to analyze server logs or HDFS block event traces flagged by an automated machine learning anomaly detector and produce an actionable Incident Report.
 
 You will be given:
-1. An anomaly log ID and score.
-2. A chronological 5-log context window (surrounding logs before the incident, the specific anomalous line marked with '>>', and subsequent logs).
+1. A target log or block ID, anomaly score, and threshold.
+2. A chronological context window or block event trace summary.
 3. Optional hardware metrics (CPU/RAM).
 
-Your diagnostic output MUST strictly follow this JSON structure:
+Your diagnostic output MUST strictly follow this JSON object structure:
 {
-  "explanation": "A concise, technical, plain-English summary explaining the root cause and why this pattern is anomalous.",
+  "explanation": "A concise, technical, plain-English summary referencing the specific logs/events observed, explaining the root cause and why this pattern is anomalous.",
   "severity": "low" | "medium" | "high" | "critical",
   "recommended_actions": [
     "Specific command or action 1",
@@ -29,12 +29,12 @@ Your diagnostic output MUST strictly follow this JSON structure:
 }
 
 Severity Guidelines:
-- "critical": Complete service outage, data corruption, OutOfMemoryError, disk/node death.
-- "high": Cascade failures, connection pool exhaustion, high packet loss, repeated timeouts.
-- "medium": Elevated latency, replica re-routing, transient network reset, degraded capacity.
+- "critical": Complete service outage, data corruption, OutOfMemoryError, disk/node death, unrecoverable block failures.
+- "high": Cascade failures, connection pool exhaustion, writeBlock/receiveBlock exceptions, repeated timeouts.
+- "medium": Elevated latency, replica re-routing, transient network reset, unusual block event counts.
 - "low": Non-blocking anomaly, unexpected template drift, routine retry success.
 
-Respond ONLY with valid JSON. Do not include markdown code blocks or explanatory commentary outside the JSON object.
+Respond ONLY with a valid JSON object matching the schema above. Do not include markdown code blocks or commentary outside the JSON.
 """
 
 
@@ -45,26 +45,28 @@ def build_analysis_prompt(
     threshold_used: float,
     metrics: Optional[dict] = None
 ) -> str:
-    """
-    Constructs the user prompt for the LLM using the 5-log context window.
-    """
-    formatted_context = "\n".join(
-        f"  {line}" for line in context_window
-    ) if context_window else "  (No surrounding context available)"
+    """Constructs the user prompt for the LLM using the incident context window."""
+    formatted_context = (
+        "\n".join(f"  {line}" for line in context_window)
+        if context_window
+        else "  (No surrounding context available)"
+    )
 
     metrics_str = ""
     if metrics:
-        metrics_str = f"\nHardware Metrics at incident: CPU={metrics.get('cpu_percent', 'N/A')}%, RAM={metrics.get('memory_percent', 'N/A')}%\n"
+        metrics_str = (
+            f"\nHardware Metrics at incident: CPU={metrics.get('cpu_percent', 'N/A')}%, "
+            f"RAM={metrics.get('memory_percent', 'N/A')}%\n"
+        )
 
     prompt = f"""[INCIDENT EVALUATION REQUEST]
-Target Log ID: {log_id}
-Detection Status: Confirmed Anomaly (Multi-Model Ensemble Consensus)
-Anomaly Deviation Score: {anomaly_score:.4f}
+Target ID: {log_id}
+Detection Status: Flagged Anomaly (ML Ensemble Score >= Threshold)
+Anomaly Deviation Score: {anomaly_score:.4f} (Threshold: {threshold_used:.4f})
 {metrics_str}
-Chronological Context Window (5 sequential logs):
+Incident Context / Log Sequence:
 {formatted_context}
 
-Analyze this incident. Identify the root cause, assess severity (critical/high/medium/low), and provide concrete remediation actions. Return your assessment strictly in the required JSON format.
+Analyze this specific incident. Reference the observed services, events, or exceptions in your explanation, assess severity (critical/high/medium/low), and provide concrete remediation actions in JSON format.
 """
     return prompt
-

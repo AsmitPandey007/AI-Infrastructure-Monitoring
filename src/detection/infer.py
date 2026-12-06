@@ -1,120 +1,230 @@
 import json
 import warnings
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple, Union
+
 import numpy as np
-import pandas as pd
 
 from ..schemas import DetectionResult
-from .data_loader import load_preprocessed
-from .baseline import load_isolation_forest, load_kmeans, isolation_forest_score, kmeans_score
-from .autoencoder import load_autoencoder, autoencoder_score
+from .baseline import (
+    isolation_forest_score,
+    kmeans_score,
+    load_block_scaler,
+    load_isolation_forest,
+    load_kmeans,
+    transform_block_features,
+)
+from .data_loader import (
+    DEFAULT_DATA_PATH,
+    build_block_logs_lookup,
+    format_block_event_summary,
+    group_logs_by_block,
+    load_block_matrix,
+    load_hdfs_templates,
+)
+from .pca_detector import load_pca_detector, pca_reconstruction_score
+from .threshold import calibrate_score
 
-# Silence Scikit-learn unpickle warnings
 warnings.filterwarnings("ignore")
 
-CONFIG_PATH = Path(__file__).resolve().parents[1] / "models" / "config.json"
+MODEL_DIR = Path(__file__).resolve().parents[1] / "models"
+CONFIG_PATH = MODEL_DIR / "config.json"
+DEFAULT_TEST_SPLIT_PATH = DEFAULT_DATA_PATH / "hdfs_block_test.npz"
 
 
-def _load_config():
-    if not CONFIG_PATH.is_file():
-        raise FileNotFoundError(f"Detection config not found at {CONFIG_PATH}. Run train.py first.")
-    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+def _load_config(config_path: Optional[Path] = None) -> dict:
+    path = config_path or CONFIG_PATH
+    if not path.is_file():
+        raise FileNotFoundError(f"Detection config not found at {path}. Run train.py first.")
+    with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
-def _normalize_score(score: float, s_min: float, s_max: float) -> float:
-    """Scale raw model score into a normalized 0.0 - 1.0 score."""
-    denom = s_max - s_min
-    if abs(denom) < 1e-8:
-        return 0.5
-    norm = (score - s_min) / denom
-    return float(np.clip(norm, 0.0, 1.0))
+def score_block_features(
+    X_counts: np.ndarray,
+    cfg: dict,
+    iso=None,
+    km=None,
+    pca=None,
+    scaler=None,
+) -> Dict[str, np.ndarray]:
+    """Score block event-count vectors across all models and compute calibrated ensemble scores."""
+    scaler = scaler or load_block_scaler()
+    iso = iso or load_isolation_forest()
+    km = km or load_kmeans()
+    pca = pca or load_pca_detector()
 
-
-def _extract_context(df: pd.DataFrame, idx: int, window: int = 2) -> List[str]:
-    """Return a list of raw log texts surrounding the record at idx."""
-    start = max(0, idx - window)
-    end = min(len(df), idx + window + 1)
-    return df.iloc[start:end]["raw_text"].tolist()
-
-
-def detect(limit: Optional[int] = None, model_name: str = "ensemble") -> List[DetectionResult]:
-    """Run detection models on pre-processed data and return DetectionResult objects.
-
-    Parameters
-    ----------
-    limit : int, optional
-        Number of logs to analyze (default all).
-    model_name : str, default "ensemble"
-        One of "ensemble", "isolation_forest", "kmeans", or "autoencoder".
-    """
-    df = load_preprocessed(limit=limit)
-    embeddings = np.stack(df["embedding"].values)
-
-    cfg = _load_config()
+    X_scaled = transform_block_features(scaler, X_counts)
     thresholds = cfg["thresholds"]
     stats = cfg.get("stats", {})
-    norm_thresholds = cfg.get("norm_thresholds", {})
 
-    iso = load_isolation_forest()
-    km = load_kmeans()
-    ae = load_autoencoder(Path(__file__).resolve().parents[1] / "models" / "autoencoder.pkl")
+    iso_raw = isolation_forest_score(iso, X_scaled)
+    km_raw = kmeans_score(km, X_scaled)
+    pca_raw = pca_reconstruction_score(pca, X_scaled)
 
-    # Compute raw scores
-    iso_raw = isolation_forest_score(iso, embeddings)
-    km_raw = kmeans_score(km, embeddings)
-    ae_raw = autoencoder_score(ae, embeddings)
+    iso_cal = calibrate_score(
+        iso_raw,
+        stats.get("isolation_forest", {}).get("min", float(iso_raw.min())),
+        thresholds["isolation_forest"],
+    )
+    km_cal = calibrate_score(
+        km_raw,
+        stats.get("kmeans", {}).get("min", float(km_raw.min())),
+        thresholds["kmeans"],
+    )
+    pca_cal = calibrate_score(
+        pca_raw,
+        stats.get("pca_reconstruction", {}).get("min", float(pca_raw.min())),
+        thresholds["pca_reconstruction"],
+    )
 
-    # Compute normalized scores in [0.0, 1.0]
-    iso_min = stats.get("isolation_forest", {}).get("min", float(iso_raw.min()))
-    iso_max = stats.get("isolation_forest", {}).get("max", float(iso_raw.max()))
-    km_min = stats.get("kmeans", {}).get("min", float(km_raw.min()))
-    km_max = stats.get("kmeans", {}).get("max", float(km_raw.max()))
-    ae_min = stats.get("autoencoder", {}).get("min", float(ae_raw.min()))
-    ae_max = stats.get("autoencoder", {}).get("max", float(ae_raw.max()))
+    ensemble_cal = np.median(np.vstack([iso_cal, km_cal, pca_cal]), axis=0)
 
-    iso_norm = np.clip((iso_raw - iso_min) / (iso_max - iso_min + 1e-8), 0.0, 1.0)
-    km_norm = np.clip((km_raw - km_min) / (km_max - km_min + 1e-8), 0.0, 1.0)
-    ae_norm = np.clip((ae_raw - ae_min) / (ae_max - ae_min + 1e-8), 0.0, 1.0)
+    return {
+        "iso_raw": iso_raw,
+        "km_raw": km_raw,
+        "pca_raw": pca_raw,
+        "iso_cal": iso_cal,
+        "km_cal": km_cal,
+        "pca_cal": pca_cal,
+        "ensemble_cal": ensemble_cal,
+    }
 
-    iso_thr_norm = norm_thresholds.get("isolation_forest", _normalize_score(thresholds["isolation_forest"], iso_min, iso_max))
-    km_thr_norm = norm_thresholds.get("kmeans", _normalize_score(thresholds["kmeans"], km_min, km_max))
-    ae_thr_norm = norm_thresholds.get("autoencoder", _normalize_score(thresholds["autoencoder"], ae_min, ae_max))
+
+def _load_block_inputs(
+    limit: Optional[int],
+    source: str,
+    raw_log_path: Optional[Union[str, Path]],
+    test_split_path: Optional[Union[str, Path]],
+) -> Tuple[List[str], np.ndarray, Dict[str, List[str]]]:
+    if source == "raw_logs":
+        block_ids, X_counts, block_logs = group_logs_by_block(raw_log_path=raw_log_path)
+        if limit is not None and limit < len(block_ids):
+            block_ids = block_ids[:limit]
+            X_counts = X_counts[:limit]
+        return block_ids, X_counts, block_logs
+
+    split_path = Path(test_split_path) if test_split_path else DEFAULT_TEST_SPLIT_PATH
+    if split_path.is_file():
+        data = np.load(split_path, allow_pickle=True)
+        X_counts = data["X_test"]
+        block_ids = [str(b) for b in data["block_ids"]]
+        if limit is not None and limit < len(block_ids):
+            block_ids = block_ids[:limit]
+            X_counts = X_counts[:limit]
+    else:
+        df, X_counts, _ = load_block_matrix(limit=limit)
+        block_ids = df["BlockId"].astype(str).tolist()
+
+    raw_lookup = build_block_logs_lookup()
+    return block_ids, X_counts, raw_lookup
+
+
+def detect_with_details(
+    limit: Optional[int] = None,
+    model_name: str = "ensemble",
+    source: str = "test_split",
+    raw_log_path: Optional[Union[str, Path]] = None,
+    test_split_path: Optional[Union[str, Path]] = None,
+    config_path: Optional[Path] = None,
+) -> Tuple[List[DetectionResult], List[Dict]]:
+    """Run block-level anomaly detection and return DetectionResults plus per-model vote metadata."""
+    cfg = _load_config(config_path=config_path)
+    consensus_cutoff = float(cfg.get("consensus_cutoff", 0.50))
+
+    block_ids, X_counts, raw_lookup = _load_block_inputs(
+        limit=limit,
+        source=source,
+        raw_log_path=raw_log_path,
+        test_split_path=test_split_path,
+    )
+    if len(block_ids) == 0:
+        return [], []
+
+    scores = score_block_features(X_counts, cfg)
+    templates_map = load_hdfs_templates()
+
+    alias_map = {
+        "autoencoder": "pca_reconstruction",
+        "pca": "pca_reconstruction",
+    }
+    selected_model = alias_map.get(model_name, model_name)
 
     results: List[DetectionResult] = []
-    for i, row in df.iterrows():
-        iso_flag = bool(iso_raw[i] >= thresholds["isolation_forest"])
-        km_flag = bool(km_raw[i] >= thresholds["kmeans"])
-        ae_flag = bool(ae_raw[i] >= thresholds["autoencoder"])
+    details: List[Dict] = []
 
-        if model_name == "isolation_forest":
-            is_anomaly = iso_flag
-            score = float(iso_norm[i])
-            thr = float(iso_thr_norm)
-        elif model_name == "autoencoder":
-            is_anomaly = ae_flag
-            score = float(ae_norm[i])
-            thr = float(ae_thr_norm)
-        elif model_name == "kmeans":
-            is_anomaly = km_flag
-            score = float(km_norm[i])
-            thr = float(km_thr_norm)
-        else:  # Ensemble (Majority voting: requires at least 2 models to agree, preventing false alarms)
-            votes = int(iso_flag) + int(km_flag) + int(ae_flag)
-            is_anomaly = bool(votes >= 2)
-            # Max normalized score across detectors
-            score = float(max(iso_norm[i], km_norm[i], ae_norm[i]))
-            # Report average normalized cutoff threshold for consistent scale
-            thr = float((iso_thr_norm + km_thr_norm + ae_thr_norm) / 3.0)
+    for i, block_id in enumerate(block_ids):
+        iso_flag = bool(scores["iso_cal"][i] >= 0.50)
+        km_flag = bool(scores["km_cal"][i] >= 0.50)
+        pca_flag = bool(scores["pca_cal"][i] >= 0.50)
+        votes = int(iso_flag) + int(km_flag) + int(pca_flag)
 
-        result = DetectionResult(
-            log_id=row["log_id"],
-            anomaly_score=round(score, 4),
-            is_anomaly=is_anomaly,
-            threshold_used=round(thr, 4),
-            context_window=_extract_context(df, i, window=2),
+        if selected_model == "isolation_forest":
+            score = float(scores["iso_cal"][i])
+            thr = consensus_cutoff
+            is_anomaly = bool(score >= thr)
+        elif selected_model == "kmeans":
+            score = float(scores["km_cal"][i])
+            thr = consensus_cutoff
+            is_anomaly = bool(score >= thr)
+        elif selected_model == "pca_reconstruction":
+            score = float(scores["pca_cal"][i])
+            thr = consensus_cutoff
+            is_anomaly = bool(score >= thr)
+        else:
+            score = float(scores["ensemble_cal"][i])
+            thr = consensus_cutoff
+            is_anomaly = bool(score >= thr)
+
+        context = raw_lookup.get(block_id)
+        if not context:
+            context = format_block_event_summary(block_id, X_counts[i], templates_map, max_events=5)
+
+        results.append(
+            DetectionResult(
+                log_id=block_id,
+                anomaly_score=round(score, 4),
+                is_anomaly=is_anomaly,
+                threshold_used=round(thr, 4),
+                context_window=context,
+            )
         )
-        results.append(result)
+        details.append(
+            {
+                "block_id": block_id,
+                "votes": votes,
+                "total_models": 3,
+                "model_flags": {
+                    "isolation_forest": iso_flag,
+                    "kmeans": km_flag,
+                    "pca_reconstruction": pca_flag,
+                },
+                "model_scores": {
+                    "isolation_forest": round(float(scores["iso_cal"][i]), 4),
+                    "kmeans": round(float(scores["km_cal"][i]), 4),
+                    "pca_reconstruction": round(float(scores["pca_cal"][i]), 4),
+                },
+            }
+        )
 
+    return results, details
+
+
+def detect(
+    limit: Optional[int] = None,
+    model_name: str = "ensemble",
+    source: str = "test_split",
+    raw_log_path: Optional[Union[str, Path]] = None,
+    test_split_path: Optional[Union[str, Path]] = None,
+    config_path: Optional[Path] = None,
+) -> List[DetectionResult]:
+    """Run block-level anomaly detection and return Contract A.2 DetectionResult objects."""
+    results, _ = detect_with_details(
+        limit=limit,
+        model_name=model_name,
+        source=source,
+        raw_log_path=raw_log_path,
+        test_split_path=test_split_path,
+        config_path=config_path,
+    )
     return results

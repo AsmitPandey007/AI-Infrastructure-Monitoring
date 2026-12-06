@@ -102,8 +102,8 @@ def persist_adapted_thresholds(
     learning_rate: float = 0.02
 ) -> Optional[float]:
     """
-    Calculates adapted threshold from feedback and persists it directly into config.json.
-    Closes the human-in-the-loop adaptation cycle.
+    Calculates adapted threshold from newly recorded feedback only (avoiding repeated
+    re-accumulation of previously processed feedback) and persists it into config.json.
     """
     cfg_file = config_path or CONFIG_FILE
     if not cfg_file.exists():
@@ -113,10 +113,30 @@ def persist_adapted_thresholds(
         with open(cfg_file, "r", encoding="utf-8") as f:
             cfg = json.load(f)
 
-        current_cutoff = cfg.get("consensus_cutoff", 0.50)
+        current_cutoff = float(cfg.get("consensus_cutoff", 0.50))
+        if "consensus_cutoff_base" not in cfg:
+            cfg["consensus_cutoff_base"] = current_cutoff
+
         records = load_feedback(feedback_file)
-        new_cutoff = adapt_threshold(current_cutoff, feedback_records=records, learning_rate=learning_rate)
+        processed_count = int(cfg.get("feedback_processed_count", 0))
+
+        # Handle feedback file truncation/reset cleanly
+        if processed_count > len(records):
+            base_cutoff = float(cfg.get("consensus_cutoff_base", 0.50))
+            new_cutoff = adapt_threshold(base_cutoff, feedback_records=records, learning_rate=learning_rate)
+            cfg["consensus_cutoff"] = new_cutoff
+            cfg["feedback_processed_count"] = len(records)
+            with open(cfg_file, "w", encoding="utf-8") as f:
+                json.dump(cfg, f, indent=2)
+            return new_cutoff
+
+        unprocessed = records[processed_count:]
+        if not unprocessed:
+            return current_cutoff
+
+        new_cutoff = adapt_threshold(current_cutoff, feedback_records=unprocessed, learning_rate=learning_rate)
         cfg["consensus_cutoff"] = new_cutoff
+        cfg["feedback_processed_count"] = len(records)
 
         with open(cfg_file, "w", encoding="utf-8") as f:
             json.dump(cfg, f, indent=2)
