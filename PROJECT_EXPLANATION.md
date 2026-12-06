@@ -3,7 +3,7 @@
 
 > **Course**: BAI506 Mini Project — Academic Year 2026–27  
 > **Department**: Artificial Intelligence and Machine Learning, BMSIT&M  
-> **Batch**: C3 | **Guide**: Dr. Archana Bhat  
+> **Batch**: C3 | **Guide**: Dr. Arun Kumar B R  
 
 ---
 
@@ -11,10 +11,10 @@
 
 | Role | Team Member | USN | Core Ownership |
 |---|---|---|---|
-| **Member 1 — Data & Preprocessing Lead** | Abhilash Hiremath | `1BY24AI002` | HDFS acquisition, Log sanitization, `sentence-transformers` embeddings, synthetic fault injector (`src/ingestion`, `src/preprocessing`, `data/`) |
-| **Member 2 — ML Detection Lead** | Shrikrishna R Prabhu | `1BY24AI157` | Isolation Forest, Autoencoder, K-Means ensemble, threshold calibration & evaluation (`src/detection`, `src/models/`) |
-| **Member 3 — LLM / RAG Lead** | Deepak Suresh Naik | `1BY24AI037` | Context window aggregator, structured prompt engineering, local Ollama / API LLM client (`src/llm/`) |
-| **Member 4 — Integration & Dashboard Lead** | Vishnu Karanth A | `1BY24AI191` | Streamlit interactive UI, administrator feedback loop, end-to-end integration pipeline (`src/dashboard/`, `tests/`) |
+| **Member 1 — Data & Preprocessing Lead** | Asmit Pandey | `1TE24CS075` | HDFS acquisition, Log sanitization, `sentence-transformers` embeddings, synthetic fault injector (`src/ingestion`, `src/preprocessing`, `data/`) |
+| **Member 2 — ML Detection Lead** | Shrikrishna R Prabhu | `1TE24CS286` | Isolation Forest, Autoencoder, K-Means ensemble, threshold calibration & evaluation (`src/detection`, `src/models/`) |
+| **Member 3 — LLM / RAG Lead** | Deepak Suresh Naik | `1BY24CS075` | Context window aggregator, structured prompt engineering, local Ollama / API LLM client (`src/llm/`) |
+| **Member 4 — Integration & Dashboard Lead** | NIKHTIH B S | `1BY24CS183` | Streamlit interactive UI, administrator feedback loop, end-to-end integration pipeline (`src/dashboard/`, `tests/`) |
 
 ---
 
