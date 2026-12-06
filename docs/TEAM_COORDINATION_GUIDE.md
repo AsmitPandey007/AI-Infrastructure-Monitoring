@@ -1,8 +1,8 @@
 # Team Coordination & Step-by-Step Build Guide
 
 > **Project**: AI-Driven Infrastructure Monitoring and Intelligent Incident Recommendation System  
-> **Course**: BAI506 Mini Project — Academic Year 2026–27  
-> **Institution**: Dept. of AI & ML, BMSIT&M | **Guide**: Dr Arun B R  
+> **Course**: BCS506 Mini Project — Academic Year 2026–27  
+> **Institution**: Dept. of CSE, BMSIT&M | **Guide**: Dr Arun Kumar B R  
 > **Batch**: C3  
 
 ---
