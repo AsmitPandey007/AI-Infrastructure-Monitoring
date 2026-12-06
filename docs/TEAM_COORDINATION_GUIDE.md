@@ -2,7 +2,7 @@
 
 > **Project**: AI-Driven Infrastructure Monitoring and Intelligent Incident Recommendation System  
 > **Course**: BAI506 Mini Project — Academic Year 2026–27  
-> **Institution**: Dept. of AI & ML, BMSIT&M | **Guide**: Dr. Archana Bhat  
+> **Institution**: Dept. of AI & ML, BMSIT&M | **Guide**: Dr Arun B R  
 > **Batch**: C3  
 
 ---
@@ -11,10 +11,10 @@
 
 | Member | Role | USN | Core Ownership |
 |---|---|---|---|
-| **Member 1** | **Data & Preprocessing Lead** | `1BY24AI002` (Abhilash Hiremath) | Log dataset acquisition, live fault injection, Drain3 parsing, embedding vectors |
-| **Member 2** | **ML Detection Lead** |  `1BY24AI157` (Shrikrishna R Prabhu) | Isolation Forest baseline, PyTorch Autoencoder, anomaly scoring & evaluation |
-| **Member 3** | **LLM / RAG Lead** |`1BY24AI037` (Deepak Suresh Naik) | Context aggregation, prompt engineering, LLM integration (Ollama/API), RAG |
-| **Member 4** | **Integration & Dashboard Lead** | `1BY24AI191` (Vishnu Karanth A) | Streamlit dashboard, feedback loop wiring, end-to-end integration tests |
+| **Member 1** | **Data & Preprocessing Lead** | `1TE24CS075` (ASMIT PANDEY) | Log dataset acquisition, live fault injection, Drain3 parsing, embedding vectors |
+| **Member 2** | **ML Detection Lead** |  `1TE24CS286` (SUMIT KUMAR SINGH) | Isolation Forest baseline, PyTorch Autoencoder, anomaly scoring & evaluation |
+| **Member 3** | **LLM / RAG Lead** |`1BY24CS075` (DHANUSH M) | Context aggregation, prompt engineering, LLM integration (Ollama/API), RAG |
+| **Member 4** | **Integration & Dashboard Lead** | `1BY24CS183` (NIKHITH B S) | Streamlit dashboard, feedback loop wiring, end-to-end integration tests |
 
 ---
 
