@@ -13,7 +13,7 @@
 | **Member 1 — Data & Preprocessing Lead** | Asmit Pandey | `1TE24CS075` | Dataset acquisition (HDFS/BGL), Docker fault-injection app, Drain3 parsing, sentence-transformers embeddings (`src/ingestion`, `src/preprocessing`, `data/`) |
 | **Member 2 — ML Detection Lead** | Sumit Singh | `1TE24CS286` | Unsupervised baseline (Isolation Forest / K-Means), Autoencoder (PyTorch), threshold tuning & evaluation (`src/detection`) |
 | **Member 3 — LLM / RAG Lead** | Dhanush M | `1BY24CS075` | Context aggregation window, structured prompt design, LLM integration (Ollama / API), optional RAG store (`src/llm`) |
-| **Member 4 — Integration & Dashboard Lead** | NIKHITH BS | `1TD24AI183` | Streamlit incident dashboard, administrator feedback loop, end-to-end pipeline wiring, integration tests (`src/dashboard`, `tests/`) |
+| **Member 4 — Integration & Dashboard Lead** | NIKHITH BS | `1TD24cs183` | Streamlit incident dashboard, administrator feedback loop, end-to-end pipeline wiring, integration tests (`src/dashboard`, `tests/`) |
 
 ---
 
